@@ -1,0 +1,36 @@
+<Page x:Class="Manga.Pages.PageTask" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Каталог">
+<DockPanel Margin="12">
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+        <TextBox x:Name="TbSearch" Width="220" ToolTip="Поиск" TextChanged="TbSearch_TextChanged"/>
+        <ComboBox x:Name="CbCategory" Width="180" SelectionChanged="CbCategory_SelectionChanged" DisplayMemberPath="Name"/>
+        <ComboBox x:Name="CbSort" Width="180" SelectionChanged="CbSort_SelectionChanged"/>
+        <Button x:Name="BtnAdd" Content="Добавить товар" Click="BtnAdd_Click"/>
+        <Button Content="Корзина" Click="BtnCart_Click"/>
+        <Button Content="Избранное" Click="BtnFavorites_Click"/>
+        <Button Content="Выход" Click="BtnLogout_Click"/>
+        <TextBlock x:Name="TbCounter" VerticalAlignment="Center" Margin="8"/>
+    </StackPanel>
+    <ListView x:Name="LvProducts">
+        <ListView.ItemTemplate>
+            <DataTemplate>
+                <Border BorderBrush="LightGray" BorderThickness="1" Margin="4" Padding="8">
+                    <DockPanel>
+                        <Image Source="{Binding ImagePath}" Width="110" Height="145" Stretch="UniformToFill"/>
+                        <StackPanel Margin="10,0,0,0">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" MaxWidth="760"/>
+                            <TextBlock Text="{Binding Price, StringFormat={}{0} ₽}"/>
+                            <TextBlock Text="{Binding CategoryName}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="В корзину" Click="BtnCartAdd_Click" Tag="{Binding}"/>
+                                <Button Content="В избранное" Click="BtnFavorite_Click" Tag="{Binding}"/>
+                                <Button Content="Редактировать" Click="BtnEdit_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/>
+                                <Button Content="Удалить" Click="BtnDelete_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
+</DockPanel></Page>
