@@ -26,6 +26,7 @@
   <ItemGroup>
     <ApplicationDefinition Include="App.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></ApplicationDefinition>
     <Page Include="MainWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
+    <Page Include="CartWindow.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\Auth.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\Reg.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
     <Page Include="Pages\PageTask.xaml"><Generator>MSBuild:Compile</Generator><SubType>Designer</SubType></Page>
@@ -37,7 +38,9 @@
   <ItemGroup>
     <Compile Include="App.xaml.cs"><DependentUpon>App.xaml</DependentUpon><SubType>Code</SubType></Compile>
     <Compile Include="MainWindow.xaml.cs"><DependentUpon>MainWindow.xaml</DependentUpon><SubType>Code</SubType></Compile>
+    <Compile Include="CartWindow.xaml.cs"><DependentUpon>CartWindow.xaml</DependentUpon><SubType>Code</SubType></Compile>
     <Compile Include="ApplicationData\AppConnect.cs" /><Compile Include="ApplicationData\AppFrame.cs" />
+    <Compile Include="ApplicationData\ImageHelper.cs" /><Compile Include="ApplicationData\PdfReceiptWriter.cs" />
     <Compile Include="Models\AnimeMangaEntities.cs" />
     <Compile Include="Pages\Auth.xaml.cs"><DependentUpon>Auth.xaml</DependentUpon></Compile>
     <Compile Include="Pages\Reg.xaml.cs"><DependentUpon>Reg.xaml</DependentUpon></Compile>

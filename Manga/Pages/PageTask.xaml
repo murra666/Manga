@@ -4,11 +4,33 @@
         <TextBox x:Name="TbSearch" Width="220" ToolTip="Поиск" TextChanged="TbSearch_TextChanged"/>
         <ComboBox x:Name="CbCategory" Width="180" SelectionChanged="CbCategory_SelectionChanged" DisplayMemberPath="Name"/>
         <ComboBox x:Name="CbSort" Width="180" SelectionChanged="CbSort_SelectionChanged"/>
-        <Button Content="Список" Click="BtnList_Click"/><Button Content="Плитка" Click="BtnTile_Click"/>
         <Button x:Name="BtnAdd" Content="Добавить товар" Click="BtnAdd_Click"/>
-        <Button Content="Корзина" Click="BtnCart_Click"/><Button Content="Избранное" Click="BtnFavorites_Click"/><Button Content="Выход" Click="BtnLogout_Click"/>
+        <Button Content="Корзина" Click="BtnCart_Click"/>
+        <Button Content="Избранное" Click="BtnFavorites_Click"/>
+        <Button Content="Выход" Click="BtnLogout_Click"/>
         <TextBlock x:Name="TbCounter" VerticalAlignment="Center" Margin="8"/>
     </StackPanel>
-    <Grid><ListView x:Name="LvProducts"><ListView.ItemTemplate><DataTemplate><Border BorderBrush="LightGray" BorderThickness="1" Margin="4" Padding="8"><DockPanel><Image Source="{Binding ImagePath}" Width="80" Height="100"/><StackPanel Margin="8"><TextBlock Text="{Binding Name}" FontWeight="Bold"/><TextBlock Text="{Binding Description}"/><TextBlock Text="{Binding Price, StringFormat={}{0} ₽}"/><TextBlock Text="{Binding CategoryName}"/><StackPanel Orientation="Horizontal"><Button Content="В корзину" Click="BtnCartAdd_Click" Tag="{Binding}"/><Button Content="В избранное" Click="BtnFavorite_Click" Tag="{Binding}"/><Button x:Name="BtnEdit" Content="Редактировать" Click="BtnEdit_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/><Button x:Name="BtnDelete" Content="Удалить" Click="BtnDelete_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/></StackPanel></StackPanel></DockPanel></Border></DataTemplate></ListView.ItemTemplate></ListView>
-    <ItemsControl x:Name="IcProducts" Visibility="Collapsed"><ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel><ItemsControl.ItemTemplate><DataTemplate><Border Width="220" BorderBrush="LightGray" BorderThickness="1" Margin="6" Padding="8"><StackPanel><Image Source="{Binding ImagePath}" Height="140"/><TextBlock Text="{Binding Name}" FontWeight="Bold"/><TextBlock Text="{Binding Price, StringFormat={}{0} ₽}"/><Button Content="В корзину" Click="BtnCartAdd_Click" Tag="{Binding}"/><Button Content="В избранное" Click="BtnFavorite_Click" Tag="{Binding}"/><Button Content="Редактировать" Click="BtnEdit_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/><Button Content="Удалить" Click="BtnDelete_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/></StackPanel></Border></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></Grid>
+    <ListView x:Name="LvProducts">
+        <ListView.ItemTemplate>
+            <DataTemplate>
+                <Border BorderBrush="LightGray" BorderThickness="1" Margin="4" Padding="8">
+                    <DockPanel>
+                        <Image Source="{Binding ImagePath}" Width="110" Height="145" Stretch="UniformToFill"/>
+                        <StackPanel Margin="10,0,0,0">
+                            <TextBlock Text="{Binding Name}" FontWeight="Bold" FontSize="16"/>
+                            <TextBlock Text="{Binding Description}" TextWrapping="Wrap" MaxWidth="760"/>
+                            <TextBlock Text="{Binding Price, StringFormat={}{0} ₽}"/>
+                            <TextBlock Text="{Binding CategoryName}"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="В корзину" Click="BtnCartAdd_Click" Tag="{Binding}"/>
+                                <Button Content="В избранное" Click="BtnFavorite_Click" Tag="{Binding}"/>
+                                <Button Content="Редактировать" Click="BtnEdit_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/>
+                                <Button Content="Удалить" Click="BtnDelete_Click" Tag="{Binding}" Loaded="AdminButton_Loaded"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </DataTemplate>
+        </ListView.ItemTemplate>
+    </ListView>
 </DockPanel></Page>
