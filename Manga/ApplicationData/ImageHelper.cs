@@ -1,12 +1,14 @@
 using System;
+using System.Drawing;
+using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 
 namespace Manga.ApplicationData
 {
     public static class ImageHelper
     {
         private const string PlaceholderFileName = "placeholder.png";
-        private const string PlaceholderPngBase64 = "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAQAAAAAYLlVAAAAVElEQVR42u3PMQ0AAAgDINc/9K3hCBIwWmhmO+8UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwEwGkAAFGX4JjAAAAAElFTkSuQmCC";
 
         public static string GetProductImagePath(string imageName)
         {
@@ -17,21 +19,47 @@ namespace Manga.ApplicationData
             var projectImage = Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "..", "..", "Images", safeName));
             if (File.Exists(projectImage)) return projectImage;
 
-            return EnsureRuntimePlaceholder();
+            return CreateRuntimeProductImage(safeName);
         }
 
-        private static string EnsureRuntimePlaceholder()
+        private static string CreateRuntimeProductImage(string imageName)
         {
             var imageDirectory = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Images");
             Directory.CreateDirectory(imageDirectory);
 
-            var placeholderPath = Path.Combine(imageDirectory, PlaceholderFileName);
-            if (!File.Exists(placeholderPath))
+            var fileName = Path.GetFileNameWithoutExtension(imageName);
+            if (string.IsNullOrWhiteSpace(fileName)) fileName = Path.GetFileNameWithoutExtension(PlaceholderFileName);
+
+            var pngName = fileName + ".png";
+            var imagePath = Path.Combine(imageDirectory, pngName);
+            if (File.Exists(imagePath)) return imagePath;
+
+            var colors = new[]
             {
-                File.WriteAllBytes(placeholderPath, Convert.FromBase64String(PlaceholderPngBase64));
+                Color.FromArgb(72, 61, 139),
+                Color.FromArgb(178, 34, 34),
+                Color.FromArgb(25, 25, 112),
+                Color.FromArgb(46, 139, 87),
+                Color.FromArgb(199, 21, 133)
+            };
+            var color = colors[Math.Abs(fileName.Sum(ch => ch)) % colors.Length];
+
+            using (var bitmap = new Bitmap(320, 440))
+            using (var graphics = Graphics.FromImage(bitmap))
+            using (var titleFont = new Font("Arial", 26, FontStyle.Bold))
+            using (var textFont = new Font("Arial", 16, FontStyle.Regular))
+            using (var whiteBrush = new SolidBrush(Color.White))
+            using (var accentBrush = new SolidBrush(Color.FromArgb(230, Color.Black)))
+            {
+                graphics.Clear(color);
+                graphics.FillRectangle(accentBrush, 22, 26, 276, 388);
+                graphics.DrawString("MANGA", titleFont, whiteBrush, new RectangleF(34, 60, 252, 80));
+                graphics.DrawString(fileName.ToUpperInvariant(), textFont, whiteBrush, new RectangleF(34, 160, 252, 170));
+                graphics.DrawString("Anime & Manga", textFont, whiteBrush, new RectangleF(34, 345, 252, 40));
+                bitmap.Save(imagePath, ImageFormat.Png);
             }
 
-            return placeholderPath;
+            return imagePath;
         }
     }
 }

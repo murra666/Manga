@@ -12,24 +12,27 @@ namespace Manga.ApplicationData
     {
         public static string CreateReceipt(string folder, User user, IEnumerable<CartItem> items)
         {
-            Directory.CreateDirectory(folder);
+            var receiptItems = items.ToList();
+            var targetFolder = Path.IsPathRooted(folder) ? folder : Path.Combine(AppDomain.CurrentDomain.BaseDirectory, folder);
+            Directory.CreateDirectory(targetFolder);
+
             var fileName = $"check_{DateTime.Now:yyyyMMdd_HHmmss}.pdf";
-            var path = Path.Combine(folder, fileName);
+            var path = Path.Combine(targetFolder, fileName);
             var lines = new List<string>
             {
                 "Anime and Manga Catalog receipt",
-                $"User: {user?.Name} ({user?.Login})",
+                $"User: {ToPdfText(user?.Name)} ({ToPdfText(user?.Login)})",
                 $"Date: {DateTime.Now:dd.MM.yyyy HH:mm}",
                 "QR-code: order-payment-code-stub",
                 ""
             };
 
             decimal total = 0;
-            foreach (var item in items)
+            foreach (var item in receiptItems)
             {
                 var sum = item.Product.Price * item.Quantity;
                 total += sum;
-                lines.Add($"{item.Product.Name} x {item.Quantity} = {sum.ToString("0.00", CultureInfo.InvariantCulture)} RUB");
+                lines.Add($"{ToPdfText(item.Product.Name)} x {item.Quantity} = {sum.ToString("0.00", CultureInfo.InvariantCulture)} RUB");
             }
             lines.Add("");
             lines.Add($"Total: {total.ToString("0.00", CultureInfo.InvariantCulture)} RUB");
@@ -40,11 +43,11 @@ namespace Manga.ApplicationData
 
         private static void WriteSimplePdf(string path, IList<string> lines)
         {
-            var objects = new List<string>();
-            objects.Add("<< /Type /Catalog /Pages 2 0 R >>");
-            objects.Add("<< /Type /Pages /Kids [3 0 R] /Count 1 >>");
-            objects.Add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>");
-            objects.Add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>");
+            var objects = new List<byte[]>();
+            objects.Add(Ascii("<< /Type /Catalog /Pages 2 0 R >>\n"));
+            objects.Add(Ascii("<< /Type /Pages /Kids [3 0 R] /Count 1 >>\n"));
+            objects.Add(Ascii("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\n"));
+            objects.Add(Ascii("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\n"));
 
             var content = new StringBuilder();
             content.AppendLine("BT");
@@ -56,36 +59,54 @@ namespace Manga.ApplicationData
                 content.AppendLine("0 -18 Td");
             }
             content.AppendLine("ET");
-            var contentText = content.ToString();
-            objects.Add($"<< /Length {Encoding.ASCII.GetByteCount(contentText)} >>\nstream\n{contentText}endstream");
+            var contentBytes = Ascii(content.ToString());
+            var streamHeader = Ascii($"<< /Length {contentBytes.Length} >>\nstream\n");
+            var streamFooter = Ascii("endstream\n");
+            objects.Add(Concat(streamHeader, contentBytes, streamFooter));
 
             using (var stream = new FileStream(path, FileMode.Create, FileAccess.Write))
-            using (var writer = new StreamWriter(stream, Encoding.ASCII))
             {
-                writer.WriteLine("%PDF-1.4");
+                Write(stream, "%PDF-1.4\n");
                 var offsets = new List<long> { 0 };
                 for (var i = 0; i < objects.Count; i++)
                 {
-                    writer.Flush();
                     offsets.Add(stream.Position);
-                    writer.WriteLine($"{i + 1} 0 obj");
-                    writer.WriteLine(objects[i]);
-                    writer.WriteLine("endobj");
+                    Write(stream, $"{i + 1} 0 obj\n");
+                    stream.Write(objects[i], 0, objects[i].Length);
+                    Write(stream, "endobj\n");
                 }
-                writer.Flush();
+
                 var xref = stream.Position;
-                writer.WriteLine("xref");
-                writer.WriteLine($"0 {objects.Count + 1}");
-                writer.WriteLine("0000000000 65535 f ");
-                foreach (var offset in offsets.Skip(1)) writer.WriteLine(offset.ToString("0000000000", CultureInfo.InvariantCulture) + " 00000 n ");
-                writer.WriteLine("trailer");
-                writer.WriteLine($"<< /Size {objects.Count + 1} /Root 1 0 R >>");
-                writer.WriteLine("startxref");
-                writer.WriteLine(xref.ToString(CultureInfo.InvariantCulture));
-                writer.WriteLine("%%EOF");
+                Write(stream, "xref\n");
+                Write(stream, $"0 {objects.Count + 1}\n");
+                Write(stream, "0000000000 65535 f \n");
+                foreach (var offset in offsets.Skip(1)) Write(stream, offset.ToString("0000000000", CultureInfo.InvariantCulture) + " 00000 n \n");
+                Write(stream, "trailer\n");
+                Write(stream, $"<< /Size {objects.Count + 1} /Root 1 0 R >>\n");
+                Write(stream, "startxref\n");
+                Write(stream, xref.ToString(CultureInfo.InvariantCulture) + "\n");
+                Write(stream, "%%EOF\n");
             }
         }
 
+        private static string ToPdfText(string text) => string.IsNullOrWhiteSpace(text) ? string.Empty : new string(text.Select(ch => ch < 128 ? ch : '?').ToArray());
         private static string Escape(string text) => (text ?? string.Empty).Replace("\\", "\\\\").Replace("(", "\\(").Replace(")", "\\)");
+        private static byte[] Ascii(string text) => Encoding.ASCII.GetBytes(text);
+        private static void Write(Stream stream, string text)
+        {
+            var bytes = Ascii(text);
+            stream.Write(bytes, 0, bytes.Length);
+        }
+        private static byte[] Concat(params byte[][] arrays)
+        {
+            var result = new byte[arrays.Sum(x => x.Length)];
+            var offset = 0;
+            foreach (var array in arrays)
+            {
+                Buffer.BlockCopy(array, 0, result, offset, array.Length);
+                offset += array.Length;
+            }
+            return result;
+        }
     }
 }

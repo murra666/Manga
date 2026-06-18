@@ -3,6 +3,7 @@
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
             <Button Content="Удалить" Click="BtnDelete_Click"/>
             <Button Content="Сформировать PDF чек" Click="BtnOrder_Click"/>
+            <Button Content="Оплатить" Click="BtnPay_Click"/>
             <TextBlock x:Name="TbTotal" VerticalAlignment="Center" Margin="8"/>
         </StackPanel>
         <ListView x:Name="LvCart">

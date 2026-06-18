@@ -20,7 +20,7 @@
     <PlatformTarget>AnyCPU</PlatformTarget><DebugType>pdbonly</DebugType><Optimize>true</Optimize><OutputPath>bin\Release\</OutputPath><DefineConstants>TRACE</DefineConstants><WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Configuration" /><Reference Include="System.Data" /><Reference Include="System.Xaml" /><Reference Include="System.Xml" />
+    <Reference Include="System" /><Reference Include="System.Core" /><Reference Include="System.Drawing" /><Reference Include="System.Configuration" /><Reference Include="System.Data" /><Reference Include="System.Xaml" /><Reference Include="System.Xml" />
     <Reference Include="PresentationCore" /><Reference Include="PresentationFramework" /><Reference Include="WindowsBase" />
   </ItemGroup>
   <ItemGroup>
