@@ -1,4 +1,4 @@
-<Window x:Class="Manga.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Каталог аниме и манги" Height="720" Width="1100" WindowStartupLocation="CenterScreen">
+<Window x:Class="Manga.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Epstains Market" Height="720" Width="1100" WindowStartupLocation="CenterScreen">
     <Grid>
         <Frame x:Name="MainFrame" NavigationUIVisibility="Hidden" />
     </Grid>

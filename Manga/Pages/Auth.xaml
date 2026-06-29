@@ -1,6 +1,6 @@
 <Page x:Class="Manga.Pages.Auth" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Авторизация">
     <Grid Margin="30"><StackPanel Width="360" VerticalAlignment="Center" HorizontalAlignment="Center">
-        <TextBlock Text="Вход в каталог аниме и манги" FontSize="24" FontWeight="Bold" Margin="4"/>
+        <TextBlock Text="Epstains Market — банкетные комнаты" FontSize="24" FontWeight="Bold" Margin="4"/>
         <TextBox x:Name="TbLogin" TextChanged="Input_TextChanged" ToolTip="Логин"/>
         <PasswordBox x:Name="PbPassword" PasswordChanged="Input_TextChanged"/>
         <Button x:Name="BtnLogin" Content="Войти" Click="BtnLogin_Click"/>

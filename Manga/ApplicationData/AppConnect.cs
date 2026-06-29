@@ -7,6 +7,6 @@ namespace Manga.ApplicationData
         public static AnimeMangaEntities model01 { get; } = new AnimeMangaEntities();
         public static User CurrentUser { get; set; }
 
-        public static bool IsAdmin => CurrentUser?.Role?.Name == "Администратор" || CurrentUser?.RoleID == 1;
+        public static bool IsAdmin => CurrentUser?.Role?.Name == "Менеджер" || CurrentUser?.Role?.Name == "Администратор" || CurrentUser?.RoleID == 1;
     }
 }
