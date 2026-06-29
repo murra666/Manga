@@ -48,6 +48,7 @@
     <Compile Include="Pages\AddRecip.xaml.cs"><DependentUpon>AddRecip.xaml</DependentUpon></Compile>
     <Compile Include="Pages\CartPage.xaml.cs"><DependentUpon>CartPage.xaml</DependentUpon></Compile>
     <Compile Include="Pages\FavoritesPage.xaml.cs"><DependentUpon>FavoritesPage.xaml</DependentUpon></Compile>
+    <Compile Include="Pages\RoomDetailsWindow.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Properties\Resources.Designer.cs"><AutoGen>True</AutoGen><DependentUpon>Resources.resx</DependentUpon></Compile>
     <Compile Include="Properties\Settings.Designer.cs"><AutoGen>True</AutoGen><DependentUpon>Settings.settings</DependentUpon><DesignTimeSharedInput>True</DesignTimeSharedInput></Compile>

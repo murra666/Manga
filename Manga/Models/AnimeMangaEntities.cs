@@ -33,18 +33,16 @@ namespace Manga.Models
 
         private void Seed()
         {
-            Roles.Add(new Role { ID = 1, Name = "Администратор" });
-            Roles.Add(new Role { ID = 2, Name = "Пользователь" });
-            Users.Add(new User { ID = 1, Name = "Admin", Login = "admin", Password = "admin", Mail = "admin@mail.ru", Phone = "+70000000000", RoleID = 1, Role = Roles.First() });
-            Users.Add(new User { ID = 2, Name = "User", Login = "user", Password = "user", Mail = "user@mail.ru", Phone = "+71111111111", RoleID = 2, Role = Roles.Last() });
-            Users.Add(new User { ID = 3, Name = "Polka", Login = "polka", Password = "polka", Mail = "polka@mail.ru", Phone = "+72222222222", RoleID = 2, Role = Roles.Last() });
-            Categories.Add(new Category { ID = 1, Name = "Манга" });
-            Categories.Add(new Category { ID = 2, Name = "Аниме" });
-            Categories.Add(new Category { ID = 3, Name = "Ранобэ" });
-            Categories.Add(new Category { ID = 4, Name = "Фигурки" });
-            Products.Add(new Product { ID = 1, Name = "Берсерк", Description = "Темное фэнтези", Price = 990, CategoryID = 1, Category = Categories[0], Tags = "сэйнэн,фэнтези", Image = "berserk.png", CreatedAt = DateTime.Now.AddDays(-5) });
-            Products.Add(new Product { ID = 2, Name = "Наруто", Description = "История ниндзя", Price = 750, CategoryID = 1, Category = Categories[0], Tags = "сё'нен,приключения", Image = "naruto.png", CreatedAt = DateTime.Now.AddDays(-2) });
-            Products.Add(new Product { ID = 3, Name = "Евангелион", Description = "Культовое аниме", Price = 1200, CategoryID = 2, Category = Categories[1], Tags = "меха,драма", Image = "evangelion.png", CreatedAt = DateTime.Now.AddDays(-1) });
+            Roles.Add(new Role { ID = 1, Name = "Менеджер" });
+            Roles.Add(new Role { ID = 2, Name = "Клиент" });
+            Users.Add(new User { ID = 1, Name = "Manager", Login = "manager", Password = "manager", Mail = "manager@mail.ru", Phone = "+70000000000", RoleID = 1, Role = Roles.First() });
+            Users.Add(new User { ID = 2, Name = "Client", Login = "client", Password = "client", Mail = "client@mail.ru", Phone = "+71111111111", RoleID = 2, Role = Roles.Last() });
+            Categories.Add(new Category { ID = 1, Name = "Классика" });
+            Categories.Add(new Category { ID = 2, Name = "Лофт" });
+            Categories.Add(new Category { ID = 3, Name = "Модерн" });
+            Products.Add(new Product { ID = 1, Name = "Зал Гномий трон", Description = "Уютная банкетная комната для семейных праздников", Price = 9000, TablesCount = 8, CategoryID = 1, Category = Categories[0], Image = "room1.png", CreatedAt = DateTime.Now.AddDays(-5) });
+            Products.Add(new Product { ID = 2, Name = "Пещера мастеров", Description = "Просторный лофт с деревянным декором", Price = 14000, TablesCount = 12, CategoryID = 2, Category = Categories[1], Image = "room2.png", CreatedAt = DateTime.Now.AddDays(-2) });
+            Products.Add(new Product { ID = 3, Name = "Сверкающая шахта", Description = "Современный зал с подсветкой и сценой", Price = 18000, TablesCount = 15, CategoryID = 3, Category = Categories[2], Image = "room3.png", CreatedAt = DateTime.Now.AddDays(-1) });
         }
 
         public int SaveChanges()
@@ -87,6 +85,7 @@ namespace Manga.Models
         public int CategoryID { get; set; }
         public Category Category { get; set; }
         public string Tags { get; set; }
+        public int TablesCount { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public string CategoryName => Category?.Name;
     }

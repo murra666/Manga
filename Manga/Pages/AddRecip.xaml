@@ -1,9 +1,9 @@
 <Page x:Class="Manga.Pages.AddRecip" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Товар">
 <ScrollViewer><StackPanel Width="520" Margin="24" HorizontalAlignment="Center">
     <TextBlock x:Name="TbTitle" FontSize="24" FontWeight="Bold"/>
-    <TextBox x:Name="TbName" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="Название товара"/>
+    <TextBox x:Name="TbName" Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" ToolTip="Название комнаты"/>
     <TextBox Text="{Binding Description, UpdateSourceTrigger=PropertyChanged}" ToolTip="Описание" AcceptsReturn="True" Height="90"/>
-    <TextBox x:Name="TbPrice" Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" ToolTip="Цена"/>
+    <TextBox x:Name="TbTables" Text="{Binding TablesCount, UpdateSourceTrigger=PropertyChanged}" ToolTip="Количество столов"/><TextBox x:Name="TbPrice" Text="{Binding Price, UpdateSourceTrigger=PropertyChanged}" ToolTip="Стоимость аренды"/>
     <TextBox x:Name="TbImage" Text="{Binding Image, UpdateSourceTrigger=PropertyChanged}" ToolTip="Изображение"/>
     <ComboBox x:Name="CbCategory" DisplayMemberPath="Name" SelectionChanged="CbCategory_SelectionChanged"/>
     <Image x:Name="ImgPreview" Height="220" Stretch="Uniform"/>
